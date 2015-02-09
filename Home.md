@@ -1,5 +1,11 @@
 # Welcome to the CodeGen wiki!
-CodeGen is a framework for generating code stubs from a model structure. If you have a lot of code that depends on the structure of a database, a file system or any other source of information, generate the code instead! It is completely object oriented to encourage reuse and increase testability
+CodeGen is a framework for generating code stubs from a model structure. If you have a lot of code that depends on the structure of a database, a file system or any other source of information, generate the code instead! It is completely object oriented to encourage reuse and increase testability.
+
+## Automated tasks
+Consumers can be called on a model tree to perform automated tasks. This can be useful when automating documentation, making all parameters final, all member variables private, etc.
+
+## Different views
+Models doesn't contain any logic more than is required to set it up. If you want to visualize the model, create a view! The same model can be used by different views to display the data in different ways. Maybe you want to generate xml-files as well as java-code from the same source? 
 
 # Example
 ```java
