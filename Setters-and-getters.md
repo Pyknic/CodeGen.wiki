@@ -7,7 +7,7 @@ File f = new File("org/example/codegen/Game.java")
         .add(new Field("height", Default.INT_PRIMITIVE))
         .add(new Field("entities", Default.list(
             new Type("org.example.codegen.Entity")
-        )).final_())
+        )))
         .call(new SetGetAdd())
     ).call(new AutoImports())
 ;
