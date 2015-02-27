@@ -2,6 +2,7 @@ Very often when writing java programs, you find yourself writing set- and get-me
 
 ```java
 final File f = File.of("org/example/codegen/Game.java")
+    .add(Import.of(Type.of(ArrayList.class)))
     .add(Class.of("Game").public_()
         .add(Field.of("width", Default.INT_PRIMITIVE)
             .setValue(new NumberValue(640))
@@ -21,6 +22,7 @@ The code above will be generated into the following:
 ```java
 package org.example.codegen;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Game {
