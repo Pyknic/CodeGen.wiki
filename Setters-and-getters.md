@@ -1,15 +1,19 @@
 Very often when writing java programs, you find yourself writing set- and get-methods for every property in each class. This can be very tiresome, even if most IDE:s has built in support for generating them. When constructing a model in CodeGen, you can easily generate set:ers and get:ers in the following way:
 
 ```java
-File f = new File("org/example/codegen/Game.java")
-    .add(new Class("Game").public_()
-        .add(new Field("width", Default.INT_PRIMITIVE))
-        .add(new Field("height", Default.INT_PRIMITIVE))
-        .add(new Field("entities", Default.list(
-            new Type("org.example.codegen.Entity")
-        )))
+final File f = File.of("org/example/codegen/Game.java")
+    .add(Class.of("Game").public_()
+        .add(Field.of("width", Default.INT_PRIMITIVE)
+            .setValue(new NumberValue(640))
+        )
+        .add(Field.of("height", Default.INT_PRIMITIVE)
+            .setValue(new NumberValue(480))
+        )
+        .add(Field.of("entities", Default.list(
+            Type.of("org.example.codegen.Entity")
+        )).setValue(new ReferenceValue("new ArrayList<>()")))
         .call(new SetGetAdd())
-    ).call(new AutoImports())
+    ).call(new AutoImports(cg.getDependencyMgr()))
 ;
 ```
 
@@ -20,9 +24,9 @@ package org.example.codegen;
 import java.util.List;
 
 public class Game {
-    private int width;
-    private int height;
-    private final List<Entity> entities;
+    private int width = 640;
+    private int height = 480;
+    private final List<Entity> entities = new ArrayList<>();
     
     /**
      * Sets the width of this Game.
