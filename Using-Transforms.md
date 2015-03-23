@@ -19,8 +19,7 @@ public class Main {
         final List<Table> tables = p.traversalOf(Table.class).collect(Collectors.toList());
 
         final Generator gen = new JavaGenerator(new ConfigInstaller());
-        System.out.println(gen.metaOn(tables) // Print the generated code.
-            .map(m -> m.getResult())
+        System.out.println(gen.onEach(tables) // Print the generated code.
             .collect(Collectors.joining("----------------------------\n")
         ));
     }
